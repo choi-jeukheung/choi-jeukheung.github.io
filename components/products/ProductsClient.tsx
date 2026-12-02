@@ -16,9 +16,11 @@ interface Product {
   recipes: { title: string; slug: string }[]
 }
 
-const CATEGORIES = ['전체', '조리도구', '식재료', '그릇', '기타']
-
 export default function ProductsClient({ products }: { products: Product[] }) {
+  const categories = [
+    '전체',
+    ...new Set(products.map((product) => product.category).filter(Boolean)),
+  ]
   const [search, setSearch] = useState('')
   const [activeCategory, setActiveCategory] = useState('전체')
 
@@ -51,7 +53,7 @@ export default function ProductsClient({ products }: { products: Product[] }) {
 
       {/* 카테고리 탭 */}
       <div className="mb-6 flex flex-wrap gap-1 rounded-2xl border border-gray-100 bg-gray-50 p-1 dark:border-gray-800 dark:bg-gray-900">
-        {CATEGORIES.map((cat) => (
+        {categories.map((cat) => (
           <button
             key={cat}
             onClick={() => setActiveCategory(cat)}

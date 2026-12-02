@@ -3,7 +3,7 @@ import ProductsClient from '@/components/products/ProductsClient'
 import PageIntro from '@/components/layout/PageIntro'
 
 export const metadata = {
-  title: '추천 상품',
+  title: '식재료',
   description: '요리에 쓰는 도구와 식재료를 모아봤어요.',
 }
 
@@ -26,8 +26,8 @@ export default function ProductsPage() {
     }))
 
   return (
-    <div className="mx-auto max-w-3xl py-8 sm:py-12">
-      <PageIntro eyebrow="요리에 곁들이는 도구와 재료" title="추천 아이템">
+    <div className="mx-auto max-w-3xl px-4 py-8 sm:px-0 sm:py-12">
+      <PageIntro eyebrow="요리에 곁들이는 도구와 재료" title="레시피에 쓴 식재료">
         레시피에 활용할 식재료와 도구를 모았어요. 활용 레시피에서 필요한 양과 조리법을 먼저 확인할
         수 있습니다.
       </PageIntro>

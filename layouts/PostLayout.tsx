@@ -33,7 +33,7 @@ export default function PostLayout({
   const steps = toc.find((item) => item.depth === 2 && /만들|만드|조리/.test(item.value))
 
   return (
-    <article className="mx-auto grid w-full max-w-6xl min-w-0 grid-cols-1 gap-x-10 px-0 py-4 sm:px-6 sm:py-10 xl:grid-cols-[minmax(0,48rem)_15rem]">
+    <article className="mx-auto grid w-full max-w-6xl min-w-0 grid-cols-1 gap-x-10 px-4 py-4 sm:px-6 sm:py-10 xl:grid-cols-[minmax(0,48rem)_15rem]">
       <div className="mx-auto w-full max-w-3xl min-w-0">
         <ScrollTop />
         <header className="border-b border-gray-100 pb-5 dark:border-gray-800">

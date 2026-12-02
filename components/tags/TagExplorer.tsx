@@ -14,9 +14,13 @@ export default function TagExplorer({
   recipeCount: number
 }) {
   const [query, setQuery] = useState('')
+  const [showAll, setShowAll] = useState(false)
+  const hasCommonTags = tags.some((tag) => tag.count > 1)
+  const singleTagCount = tags.filter((tag) => tag.count === 1).length
   const [sort, setSort] = useState('count')
   const normalizedQuery = query.trim().replace(/^#/, '').normalize('NFC').toLocaleLowerCase('ko')
   const visibleTags = tags
+    .filter((tag) => normalizedQuery || showAll || !hasCommonTags || tag.count > 1)
     .filter((tag) => tag.name.normalize('NFC').toLocaleLowerCase('ko').includes(normalizedQuery))
     .sort((a, b) =>
       sort === 'name'
@@ -25,7 +29,7 @@ export default function TagExplorer({
     )
 
   return (
-    <div className="mx-auto max-w-3xl py-8 sm:py-12">
+    <div className="mx-auto max-w-3xl px-4 py-8 sm:px-0 sm:py-12">
       <PageIntro eyebrow="냉장고 속 재료로 시작해요" title="태그로 찾는 한 끼">
         재료나 메뉴를 골라 오늘의 레시피를 찾아보세요.
       </PageIntro>
@@ -84,31 +88,29 @@ export default function TagExplorer({
 
         <div className="mb-4 flex items-baseline justify-between gap-4 border-b border-gray-100 pb-4 dark:border-gray-800">
           <h2 id="tag-list-heading" className="text-lg font-black">
-            {normalizedQuery ? '검색한 태그' : '모든 태그'}
+            {normalizedQuery
+              ? '검색한 태그'
+              : showAll || !hasCommonTags
+                ? '모든 태그'
+                : '자주 쓰는 태그'}
           </h2>
           <p role="status" className="text-sm text-gray-500 dark:text-gray-400">
             {visibleTags.length}개의 키워드
           </p>
         </div>
         {visibleTags.length > 0 ? (
-          <ul className="grid grid-cols-1 gap-4 min-[400px]:grid-cols-2">
+          <ul id="tag-results" className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
             {visibleTags.map((tag) => (
               <li key={tag.slug}>
                 <Link
                   href={`/tags/${tag.slug}`}
-                  className="group flex h-full min-h-20 items-center gap-3 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm transition-all hover:border-gray-200 hover:shadow-md dark:border-gray-800 dark:bg-gray-900 dark:hover:border-gray-900/40"
+                  className="group flex h-full min-h-16 items-center gap-2 rounded-2xl border border-gray-100 bg-white p-3 shadow-sm transition-all hover:border-gray-200 hover:shadow-md dark:border-gray-800 dark:bg-gray-900 dark:hover:border-gray-900/40"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gray-50 text-xl font-bold text-gray-500 dark:bg-gray-900/20 dark:text-gray-400"
-                  >
-                    #
-                  </span>
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-bold break-words text-gray-800 dark:text-gray-100">
                       {tag.name}
                     </p>
-                    <p className="mt-1.5 text-sm text-gray-500 dark:text-gray-400">
+                    <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
                       레시피 {tag.count}편
                     </p>
                   </div>
@@ -144,6 +146,19 @@ export default function TagExplorer({
               </button>
             )}
           </div>
+        )}
+        {!normalizedQuery && hasCommonTags && singleTagCount > 0 && (
+          <button
+            type="button"
+            aria-expanded={showAll}
+            aria-controls="tag-results"
+            onClick={() => setShowAll(!showAll)}
+            className="mt-5 min-h-11 w-full rounded-xl border border-gray-200 px-4 py-3 text-sm font-semibold hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-900"
+          >
+            {showAll
+              ? '자주 쓰는 태그만 보기'
+              : `태그 더 보기 · 레시피 한 편인 태그 ${singleTagCount}개`}
+          </button>
         )}
         <div className="mt-9 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-6 text-sm dark:border-gray-800">
           <p className="text-gray-500 dark:text-gray-400">아직 메뉴를 못 정했다면</p>

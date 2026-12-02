@@ -2,7 +2,6 @@ import Link from '@/components/Link'
 import Tag from '@/components/Tag'
 import { formatDate } from 'pliny/utils/formatDate'
 import siteMetadata from '@/data/siteMetadata'
-import { StarFull, StarHalf, StarEmpty } from './social-icons/icons' // 기존에 만든 별 아이콘
 
 interface Post {
   slug: string
@@ -16,21 +15,6 @@ interface Post {
 }
 
 export default function LatestRecipes({ posts }: { posts: Post[] }) {
-  // 별점 렌더링 로직 (공통 사용)
-  const renderStars = (difficulty: number) => {
-    return (
-      <div className="flex items-center gap-0.5">
-        {[1, 2, 3, 4, 5].map((star) => {
-          const isFull = star <= Math.floor(difficulty)
-          const isHalf = star === Math.ceil(difficulty) && difficulty % 1 !== 0
-          if (isFull) return <StarFull key={star} className="h-3.5 w-3.5 text-yellow-400" />
-          if (isHalf) return <StarHalf key={star} className="h-3.5 w-3.5 text-yellow-400" />
-          return <StarEmpty key={star} className="h-3.5 w-3.5 text-gray-300 dark:text-gray-600" />
-        })}
-      </div>
-    )
-  }
-
   return (
     <section className="bg-gray-50 py-20 dark:bg-gray-900/50">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -50,7 +34,7 @@ export default function LatestRecipes({ posts }: { posts: Post[] }) {
         ) : (
           <div className="grid gap-6">
             {posts.map((post) => {
-              const { slug, date, title, summary, tags, difficulty, time, thumbnail } = post
+              const { slug, date, title, summary, tags, time, thumbnail } = post
               return (
                 <Link
                   key={slug}
@@ -78,8 +62,6 @@ export default function LatestRecipes({ posts }: { posts: Post[] }) {
                           <span className="text-xs font-bold text-orange-600 dark:text-orange-400">
                             {time}
                           </span>
-                          <div className="h-3 w-px bg-gray-300 dark:bg-gray-700" />
-                          {renderStars(difficulty)}
                         </div>
                       </div>
 

@@ -178,8 +178,7 @@ export default function ListLayoutWithTags({
           {displayPosts.length > 0 ? (
             <ul className="divide-y divide-gray-100 dark:divide-gray-800">
               {displayPosts.map((post) => {
-                const { path, date, title, summary, tags, category, thumbnail, difficulty, time } =
-                  post
+                const { path, date, title, summary, tags, category, thumbnail, time } = post
                 const recipeUrl = `/${path.replace(/^blog\//, 'recipe/')}`
 
                 return (
@@ -218,21 +217,15 @@ export default function ListLayoutWithTags({
                             </Link>
                           </h2>
 
-                          <div className="mb-5 flex items-center gap-4 text-[12px] font-bold text-gray-500">
-                            {time && (
-                              <span className="flex items-center gap-1.5 rounded-lg border border-gray-100 bg-gray-50 px-2 py-1 dark:border-gray-800 dark:bg-gray-900">
-                                ⏱️ {time}
-                              </span>
-                            )}
-                            {difficulty !== undefined && (
-                              <span className="flex items-center gap-1 text-yellow-500">
-                                {'★'.repeat(Math.floor(difficulty))}
-                                <span className="text-gray-200">
-                                  {'★'.repeat(5 - Math.floor(difficulty))}
+                          {time && (
+                            <div className="mb-5 flex items-center gap-4 text-[12px] font-bold text-gray-500">
+                              {time && (
+                                <span className="flex items-center gap-1.5 rounded-lg border border-gray-100 bg-gray-50 px-2 py-1 dark:border-gray-800 dark:bg-gray-900">
+                                  ⏱️ {time}
                                 </span>
-                              </span>
-                            )}
-                          </div>
+                              )}
+                            </div>
+                          )}
 
                           <p className="mb-6 line-clamp-2 text-base leading-relaxed text-gray-500 dark:text-gray-400">
                             {summary}

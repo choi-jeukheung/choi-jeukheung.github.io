@@ -1,6 +1,5 @@
 import Link from './Link'
 import Image from './Image'
-import { StarEmpty, StarFull, StarHalf } from './social-icons/icons'
 
 interface Recipe {
   title: string
@@ -16,29 +15,6 @@ interface FeaturedRecipesProps {
 }
 
 export default function FeaturedRecipes({ recipes }: FeaturedRecipesProps) {
-  // 별점 렌더링 함수 (SVG 사용 버전)
-  const renderStars = (difficulty: number) => {
-    return (
-      <div className="flex items-center gap-0.5">
-        {[1, 2, 3, 4, 5].map((star) => {
-          const isFull = star <= Math.floor(difficulty)
-          const isHalf = star === Math.ceil(difficulty) && difficulty % 1 !== 0
-
-          if (isFull) {
-            return <StarFull key={star} className="h-4 w-4 text-yellow-400" />
-          }
-          if (isHalf) {
-            return <StarHalf key={star} className="h-4 w-4 text-yellow-400" />
-          }
-          return <StarEmpty key={star} className="h-4 w-4 text-gray-300 dark:text-gray-600" />
-        })}
-        <span className="ml-1.5 text-xs font-bold text-gray-500 dark:text-gray-400">
-          {difficulty.toFixed(1)}
-        </span>
-      </div>
-    )
-  }
-
   const displayRecipes = recipes && recipes.length > 0 ? recipes : []
   if (displayRecipes.length === 0) return null
 
@@ -91,13 +67,7 @@ export default function FeaturedRecipes({ recipes }: FeaturedRecipesProps) {
                   </p>
                 )}
 
-                <div className="flex items-center justify-between border-t border-gray-100 pt-4 dark:border-gray-700">
-                  <div className="flex flex-col gap-1">
-                    <span className="text-[10px] font-bold tracking-widest text-gray-400 uppercase">
-                      Difficulty
-                    </span>
-                    {renderStars(recipe.difficulty)}
-                  </div>
+                <div className="flex items-center justify-end border-t border-gray-100 pt-4 dark:border-gray-700">
                   <div className="flex h-9 w-9 items-center justify-center rounded-full bg-orange-50 text-orange-600 shadow-sm transition-all group-hover:bg-orange-600 group-hover:text-white dark:bg-orange-900/30 dark:text-orange-400">
                     <span className="text-lg font-bold">→</span>
                   </div>

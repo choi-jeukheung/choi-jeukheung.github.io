@@ -1,35 +1,40 @@
 import React from 'react'
 
-// 부모에게서 데이터를 물려받는 자식 컴포넌트
 export default function ProductCard({ image, title, description, link }) {
   return (
-    <div className="mt-6 flex flex-col items-start gap-6 border-b border-gray-100 py-6 sm:flex-row dark:border-neutral-800">
-      {/* 1. 제품 이미지 영역 */}
-      <div className="flex h-24 w-40 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gray-50 shadow-sm sm:h-28 dark:bg-neutral-900">
+    <aside
+      aria-label="관련 식재료"
+      className="not-prose my-5 rounded-2xl border border-gray-200 bg-gray-50 p-4 dark:border-neutral-700 dark:bg-neutral-900"
+    >
+      <div className="flex items-start gap-3 sm:gap-5">
         <img
           src={image}
-          alt={title}
-          className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+          alt=""
+          width={96}
+          height={96}
+          loading="lazy"
+          className="h-20 w-20 shrink-0 rounded-xl bg-white object-contain sm:h-24 sm:w-24"
         />
-      </div>
-
-      {/* 2. 제품 설명 영역 */}
-      <div className="flex-1">
-        <h4 className="mt-1 text-base font-bold text-gray-900 dark:text-neutral-100">{title}</h4>
-        <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-gray-500 dark:text-neutral-400">
-          {description}
-        </p>
-        <div className="mt-3">
-          <a
-            href={link}
-            target="_blank"
-            rel="noopener noreferrer sponsored nofollow"
-            className="inline-flex items-center text-xs font-medium text-gray-900 underline underline-offset-4 transition-colors hover:text-blue-600 dark:text-neutral-100 dark:hover:text-blue-400"
-          >
-            제품 정보 확인하기 →
-          </a>
+        <div className="min-w-0 flex-1">
+          <p className="text-sm leading-6 font-bold text-gray-900 dark:text-neutral-100">{title}</p>
+          <p className="mt-1 text-sm leading-6 text-gray-600 dark:text-neutral-300">
+            {description}
+          </p>
         </div>
       </div>
-    </div>
+      <a
+        href={link}
+        target="_blank"
+        rel="noopener noreferrer sponsored nofollow"
+        aria-label={`${title} — 쿠팡에서 제품 보기 (새 창)`}
+        className="mt-4 flex min-h-11 items-center justify-center rounded-xl bg-gray-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200"
+      >
+        쿠팡에서 제품 보기{' '}
+        <span aria-hidden="true" className="ml-2">
+          ↗
+        </span>
+        <span className="sr-only"> (새 창)</span>
+      </a>
+    </aside>
   )
 }

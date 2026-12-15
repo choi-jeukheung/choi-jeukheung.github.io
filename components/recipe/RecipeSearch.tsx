@@ -146,7 +146,7 @@ export default function RecipeSearch({ recipes }: { recipes: SearchRecipe[] }) {
             }
           }}
           placeholder="예: 양배추 참치, 대패, 우동"
-          className="min-w-0 flex-1 rounded-2xl border border-gray-300 bg-white px-4 py-3 text-base focus:border-gray-500 focus:ring-2 focus:ring-gray-500 dark:border-gray-700 dark:bg-gray-900"
+          className="focus:border-primary-500 focus:ring-primary-500 min-w-0 flex-1 rounded-2xl border-transparent bg-gray-100 px-4 py-3 text-base dark:bg-gray-800"
         />
         {inputValue && (
           <button

@@ -113,24 +113,24 @@ export default function ListLayoutWithTags({
     <div className="mx-auto max-w-7xl px-4">
       {/* 상단 타이틀 구역 */}
       <div className="mb-10 border-b border-gray-100 py-12 dark:border-gray-800">
-        <h1 className="text-4xl font-black tracking-tight text-gray-900 dark:text-gray-100">
+        <h1 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
           {title}
         </h1>
       </div>
 
       <div className="flex flex-col xl:flex-row xl:space-x-16">
         {/* 사이드바 */}
-        <aside className="mb-12 w-full xl:mb-0 xl:w-64">
+        <aside className="mb-6 w-full xl:mb-0 xl:w-64">
           <div className="space-y-10 xl:sticky xl:top-24">
             {isRecipePage && (
               <div className="space-y-4">
-                <h3 className="px-2 text-xs font-black tracking-widest text-gray-400 uppercase">
+                <h3 className="px-2 text-xs font-bold tracking-widest text-gray-400 uppercase">
                   Categories
                 </h3>
                 <nav className="flex flex-wrap gap-2 xl:flex-col xl:gap-1">
                   <Link
                     href="/recipe"
-                    className={`rounded-xl px-4 py-2 text-sm font-bold transition-all ${pathname === '/recipe' ? 'bg-gray-900 text-white shadow-md' : 'border text-gray-500 hover:bg-gray-100 xl:border-0 dark:hover:bg-gray-800'}`}
+                    className={`rounded-xl px-4 py-2 text-sm font-bold transition-all ${pathname === '/recipe' ? 'bg-primary-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-100 xl:border-0 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-800'}`}
                   >
                     전체보기
                   </Link>
@@ -138,7 +138,7 @@ export default function ListLayoutWithTags({
                     <Link
                       key={cat.category}
                       href={`/recipe/category/${cat.category}`}
-                      className={`flex items-center justify-between rounded-xl px-4 py-2 text-sm font-bold transition-all ${categoryFromPath === cat.category ? 'bg-primary-50 text-primary-600 ring-primary-200 shadow-sm ring-1' : 'border text-gray-500 hover:bg-gray-50 xl:border-0'}`}
+                      className={`flex items-center justify-between rounded-xl px-4 py-2 text-sm font-bold transition-all ${categoryFromPath === cat.category ? 'bg-primary-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-50 xl:border-0 dark:bg-gray-800 dark:text-gray-300'}`}
                     >
                       <span className="flex items-center gap-2">
                         <span>{cat.icon}</span>
@@ -154,7 +154,7 @@ export default function ListLayoutWithTags({
             )}
             {isTagPage && (
               <div className="space-y-4">
-                <h3 className="px-2 text-xs font-black tracking-widest text-gray-400 uppercase">
+                <h3 className="px-2 text-xs font-bold tracking-widest text-gray-400 uppercase">
                   Hot Tags
                 </h3>
                 <div className="flex flex-wrap gap-2">
@@ -162,7 +162,7 @@ export default function ListLayoutWithTags({
                     <Link
                       key={t}
                       href={`/tags/${slug(t)}`}
-                      className={`rounded-lg border px-3 py-1.5 text-xs font-bold ${currentTag === slug(t) ? 'bg-primary-500 border-primary-500 text-white' : 'hover:border-primary-300 border-gray-100 bg-white text-gray-500'}`}
+                      className={`rounded-lg border px-3 py-1.5 text-xs font-bold ${currentTag === slug(t) ? 'bg-primary-500 border-primary-500 text-white' : 'hover:border-primary-300 border-gray-100 bg-gray-50 text-gray-600 dark:bg-gray-800 dark:text-gray-300'}`}
                     >
                       #{t}
                     </Link>
@@ -182,9 +182,9 @@ export default function ListLayoutWithTags({
                 const recipeUrl = `/${path.replace(/^blog\//, 'recipe/')}`
 
                 return (
-                  <li key={path} className="group py-10 first:pt-0">
-                    <article className="flex flex-col items-start gap-8 sm:flex-row sm:gap-10">
-                      <div className="relative h-64 w-full flex-shrink-0 overflow-hidden rounded-[2.5rem] border border-gray-100 bg-gray-50 sm:h-64 sm:w-64 dark:border-gray-800 dark:bg-gray-900">
+                  <li key={path} className="group py-6 first:pt-0">
+                    <article className="flex flex-col items-start gap-3 sm:flex-row sm:gap-6">
+                      <div className="relative h-64 w-full flex-shrink-0 overflow-hidden rounded-3xl border border-gray-100 bg-gray-50 sm:h-44 sm:w-44 dark:border-gray-800 dark:bg-gray-900">
                         <Link href={recipeUrl}>
                           <Image
                             src={thumbnail || '/static/images/twitter-card.png'}
@@ -202,13 +202,13 @@ export default function ListLayoutWithTags({
                               {formatToKoreanDate(date)}
                             </time>
                             {category && (
-                              <span className="rounded bg-gray-100 px-2 py-0.5 text-[10px] font-black text-gray-500 uppercase dark:bg-gray-800">
+                              <span className="rounded bg-gray-100 px-2 py-0.5 text-[10px] font-bold text-gray-500 uppercase dark:bg-gray-800">
                                 {category}
                               </span>
                             )}
                           </div>
 
-                          <h2 className="mb-4 text-2xl leading-tight font-black sm:text-3xl">
+                          <h2 className="mb-2 text-xl leading-tight font-bold sm:text-2xl">
                             <Link
                               href={recipeUrl}
                               className="hover:text-primary-500 text-gray-900 transition-colors dark:text-gray-100"

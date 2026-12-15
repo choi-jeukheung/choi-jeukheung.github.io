@@ -52,17 +52,12 @@ export default function ProductsClient({ products }: { products: Product[] }) {
       </div>
 
       {/* 카테고리 탭 */}
-      <div className="mb-6 flex flex-wrap gap-1 rounded-2xl border border-gray-100 bg-gray-50 p-1 dark:border-gray-800 dark:bg-gray-900">
+      <div className="switch-row" role="group" aria-label="식재료 분류">
         {categories.map((cat) => (
           <button
             key={cat}
             onClick={() => setActiveCategory(cat)}
             aria-pressed={activeCategory === cat}
-            className={`min-h-11 flex-1 rounded-xl px-2 py-2 text-sm font-semibold whitespace-nowrap transition-all ${
-              activeCategory === cat
-                ? 'bg-white text-gray-900 shadow-sm dark:bg-gray-800 dark:text-white'
-                : 'hover:text-primary-600 dark:hover:text-primary-400 text-gray-500 dark:text-gray-400'
-            }`}
           >
             {cat}
           </button>
@@ -75,7 +70,7 @@ export default function ProductsClient({ products }: { products: Product[] }) {
           {filtered.map((product) => (
             <article
               key={product.slug}
-              className="overflow-hidden rounded-2xl border border-gray-800 bg-gray-900"
+              className="overflow-hidden rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900"
             >
               <a
                 href={product.link}
@@ -85,7 +80,7 @@ export default function ProductsClient({ products }: { products: Product[] }) {
                     ? 'noopener noreferrer sponsored nofollow'
                     : 'noopener noreferrer'
                 }
-                className="group overflow-hidden rounded-2xl border border-gray-100 bg-white transition-colors hover:border-gray-400 dark:border-gray-800 dark:bg-gray-900"
+                className="group block overflow-hidden rounded-2xl border border-gray-100 bg-white transition-colors hover:border-gray-400 dark:border-gray-800 dark:bg-gray-900"
               >
                 <div className="relative aspect-square overflow-hidden bg-white">
                   <Image
@@ -101,9 +96,7 @@ export default function ProductsClient({ products }: { products: Product[] }) {
                   )}
                 </div>
                 <div className="p-3">
-                  <span className="mb-1 inline-block rounded-full bg-gray-100 px-2 py-0.5 text-xs font-bold text-gray-500 dark:bg-gray-800 dark:text-gray-400">
-                    {product.category}
-                  </span>
+                  <span className="badge-soft mb-1">{product.category}</span>
                   <h3 className="group-hover:text-primary-600 dark:group-hover:text-primary-400 mb-1 text-base leading-6 font-semibold break-words text-gray-900 dark:text-white">
                     {product.title}
                   </h3>
@@ -112,20 +105,20 @@ export default function ProductsClient({ products }: { products: Product[] }) {
                       {product.summary}
                     </p>
                   )}
-                  <div className="mt-3 flex min-h-11 items-center justify-center rounded-xl bg-gray-50 py-2 text-sm font-black text-gray-600 transition group-hover:bg-gray-800 group-hover:text-white dark:bg-gray-800 dark:text-gray-200 dark:group-hover:bg-gray-700 dark:group-hover:text-white">
-                    구매하러 가기 →
-                  </div>
+                  <div className="action-soft mt-3 w-full">구매하러 가기 →</div>
                 </div>
               </a>
               {product.recipes.length > 0 && (
-                <div className="border-t border-gray-800 p-4">
-                  <p className="mb-2 text-sm font-semibold text-gray-300">활용 레시피</p>
+                <div className="border-t border-gray-100 bg-gray-50 p-4 dark:border-gray-800 dark:bg-gray-900">
+                  <p className="mb-2 text-sm font-semibold text-gray-700 dark:text-gray-300">
+                    활용 레시피
+                  </p>
                   <ul className="space-y-2">
                     {product.recipes.map((recipe) => (
                       <li key={recipe.slug}>
                         <Link
                           href={`/recipe/${recipe.slug}/`}
-                          className="block py-2 text-sm leading-6 text-blue-400 underline-offset-4 hover:underline"
+                          className="text-primary-700 dark:text-primary-300 block py-2 text-sm leading-6 underline-offset-4 hover:underline"
                         >
                           {recipe.title} →
                         </Link>

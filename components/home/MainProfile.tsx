@@ -4,7 +4,7 @@ import Image from 'next/image'
 const MainProfile = () => {
   return (
     <div className="flex items-center gap-3 pt-7 pb-4 sm:pt-10">
-      <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full ring-2 ring-gray-100 dark:ring-gray-900/40">
+      <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full ring-2 ring-gray-100 dark:ring-gray-900/40">
         <Image
           src={siteMetadata.siteLogo}
           alt={siteMetadata.headerTitle}
@@ -14,7 +14,7 @@ const MainProfile = () => {
         />
       </div>
       <div className="min-w-0">
-        <h1 className="text-base font-black tracking-tight text-gray-900 dark:text-white">
+        <h1 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
           {siteMetadata.headerTitle}
         </h1>
         <p className="mt-0.5 text-sm leading-relaxed text-gray-500 dark:text-gray-400">

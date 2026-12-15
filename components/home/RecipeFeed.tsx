@@ -34,30 +34,26 @@ interface RecipeFeedProps {
 function RecipeCard({ recipe }: { recipe: Recipe }) {
   return (
     <Link href={`/recipe/${recipe.slug}`} className="group block min-w-0">
-      <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-gray-100 dark:bg-gray-900">
+      <div className="relative aspect-square overflow-hidden rounded-2xl bg-gray-100 dark:bg-gray-900">
         {recipe.thumbnail ? (
           <Image
             src={recipe.thumbnail}
             alt={recipe.title}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             width={400}
-            height={300}
+            height={400}
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center text-5xl">🍳</div>
         )}
-        {recipe.time && (
-          <div className="absolute right-2.5 bottom-2.5 rounded-lg bg-black/60 px-2 py-1 text-xs font-bold text-white backdrop-blur-sm">
-            {recipe.time}
-          </div>
-        )}
       </div>
-      <div className="pt-4 pb-2">
-        <h3 className="group-hover:text-primary-600 dark:group-hover:text-primary-400 mb-2 text-lg leading-7 font-bold break-words text-gray-900 transition-colors dark:text-white">
+      <div className="pt-3">
+        <h3 className="group-hover:text-primary-600 dark:group-hover:text-primary-400 text-[15px] leading-5 font-bold break-words text-gray-900 transition-colors sm:text-base sm:leading-6 dark:text-white">
           {recipe.title}
         </h3>
+        {recipe.time && <span className="badge-soft mt-1.5">{recipe.time}</span>}
         {recipe.summary && (
-          <p className="mb-3 line-clamp-2 text-sm leading-relaxed text-gray-500 dark:text-gray-400">
+          <p className="mt-1 hidden text-sm leading-relaxed text-gray-500 sm:line-clamp-2 dark:text-gray-400">
             {recipe.summary}
           </p>
         )}
@@ -70,7 +66,7 @@ function PostRow({ post }: { post: Post }) {
   return (
     <Link
       href={`/recipe/${post.slug}`}
-      className="group flex gap-4 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm transition-all hover:border-gray-200 hover:shadow-md dark:border-gray-800 dark:bg-gray-900 dark:hover:border-gray-900/40"
+      className="group flex gap-4 border-b border-gray-100 py-4 last:border-0 dark:border-gray-800"
     >
       {post.thumbnail && (
         <div className="h-20 w-20 flex-shrink-0 overflow-hidden rounded-xl sm:h-24 sm:w-24">
@@ -100,8 +96,8 @@ function PostRow({ post }: { post: Post }) {
 }
 
 const feedTabs = [
-  { value: 'featured', label: '추천' },
-  { value: 'latest', label: '최신' },
+  { value: 'featured', label: '추천 레시피' },
+  { value: 'latest', label: '최신 레시피' },
 ] as const
 
 export default function RecipeFeed({ featuredRecipes, latestPosts }: RecipeFeedProps) {
@@ -111,10 +107,7 @@ export default function RecipeFeed({ featuredRecipes, latestPosts }: RecipeFeedP
 
   return (
     <div>
-      <div
-        aria-label="레시피 보기 방식"
-        className="mb-6 flex items-center gap-1 rounded-2xl border border-gray-100 bg-gray-50 p-1 dark:border-gray-800 dark:bg-gray-900"
-      >
+      <div aria-label="레시피 보기 방식" className="switch-row" role="group">
         {feedTabs.map(({ value, label }) => (
           <button
             key={value}
@@ -122,11 +115,6 @@ export default function RecipeFeed({ featuredRecipes, latestPosts }: RecipeFeedP
             aria-pressed={tab === value}
             aria-controls="recipe-feed-results"
             onClick={() => setTab(value)}
-            className={`flex-1 rounded-xl py-2.5 text-base font-black transition-all ${
-              tab === value
-                ? 'bg-white text-gray-900 shadow-sm dark:bg-gray-800 dark:text-white'
-                : 'text-gray-500 hover:text-gray-700 dark:text-gray-500 dark:hover:text-gray-300'
-            }`}
           >
             {label}
           </button>
@@ -145,7 +133,7 @@ export default function RecipeFeed({ featuredRecipes, latestPosts }: RecipeFeedP
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-x-7 gap-y-9 sm:grid-cols-2">
+          <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-5 md:grid-cols-3">
             {visibleRecipes.map((recipe) => (
               <RecipeCard key={recipe.slug} recipe={recipe} />
             ))}
@@ -157,18 +145,15 @@ export default function RecipeFeed({ featuredRecipes, latestPosts }: RecipeFeedP
         <button
           type="button"
           onClick={() => setFeaturedLimit((limit) => limit + 6)}
-          className="mt-5 min-h-11 w-full rounded-xl border border-gray-200 px-4 py-3 text-base font-semibold hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800"
+          className="action-soft mt-5 w-full"
         >
           추천 더 보기 ({featuredRecipes.length - featuredLimit}개 남음)
         </button>
       )}
 
       {/* 더보기 */}
-      <div className="mt-8 flex justify-center">
-        <Link
-          href="/recipe"
-          className="hover:text-primary-600 dark:hover:text-primary-400 rounded-2xl border-2 border-gray-200 bg-white px-8 py-3 text-sm font-black text-gray-700 shadow-sm transition-all hover:border-gray-400 hover:shadow-md dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 dark:hover:border-gray-500"
-        >
+      <div className="mt-3 flex justify-center">
+        <Link href="/recipe" className="action-main w-full sm:w-auto sm:px-10">
           모든 레시피 보기 →
         </Link>
       </div>

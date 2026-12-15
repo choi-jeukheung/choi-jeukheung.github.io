@@ -39,7 +39,7 @@ const snsLinks = [
 
 const MainSnsLink = () => {
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="grid grid-cols-2 gap-2 sm:flex">
       {snsLinks.map(({ label, href, icon, hoverClass }) =>
         href ? (
           <Link
@@ -47,7 +47,7 @@ const MainSnsLink = () => {
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className={`group inline-flex min-h-11 items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-800 transition-colors dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 ${hoverClass}`}
+            className={`group inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-gray-100 px-4 py-2 text-sm font-medium text-gray-800 transition-colors dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 ${hoverClass}`}
           >
             <span className="flex h-5 w-5 items-center justify-center">{icon}</span>
             <span>{label}</span>

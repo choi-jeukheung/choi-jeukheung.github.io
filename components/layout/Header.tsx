@@ -1,58 +1,53 @@
 'use client'
 
-import siteMetadata from '@/data/siteMetadata'
+import { usePathname } from 'next/navigation'
 import headerNavLinks from '@/data/headerNavLinks'
 import Link from '../ui/Link'
-import MobileNav from './MobileNav'
 import ThemeSwitch from './ThemeSwitch'
 import SearchButton from './SearchButton'
 
-const Header = () => {
+export default function Header() {
+  const path = usePathname().replace(/\/$/, '') || '/'
   return (
-    <>
-      {/* 모바일: 첫 방문에서도 메뉴에 바로 접근 */}
-      <header
-        className={`sticky top-0 z-50 flex items-center justify-between border-b border-gray-100 bg-white/80 px-5 py-3 font-bold backdrop-blur-xl transition-all duration-300 sm:hidden dark:border-gray-800 dark:bg-gray-950/80`}
+    <header className="-mx-4 flex flex-wrap items-center justify-between border-b border-gray-100 bg-white/95 px-4 backdrop-blur-xl sm:-mx-6 sm:px-6 xl:mx-auto xl:px-0 dark:border-gray-800 dark:bg-gray-950/95">
+      <Link
+        href="/"
+        className="flex min-h-14 items-center gap-2 text-xl font-extrabold tracking-tight text-gray-900 dark:text-white"
       >
-        <Link href="/" aria-label={siteMetadata.headerTitle}>
-          최즉흥
-        </Link>
-        <div className="flex items-center gap-1">
-          <SearchButton />
-          <ThemeSwitch />
-          <MobileNav />
-        </div>
-      </header>
-
-      {/* 데스크탑: 기존 헤더 유지 */}
-      <header className="sticky top-0 z-50 mx-auto hidden w-full max-w-5xl items-center justify-between border-b border-gray-200 bg-white/95 px-6 py-4 font-semibold backdrop-blur-xl sm:flex dark:border-gray-800 dark:bg-gray-950/95">
-        <Link href="/" aria-label={siteMetadata.headerTitle}>
-          최즉흥
-        </Link>
-
-        <div className="flex items-center space-x-2 leading-5">
-          <div className="no-scrollbar flex items-center gap-x-1">
-            {headerNavLinks
-              .filter((link) => link.href !== '/')
-              .map((link) => (
-                <Link
-                  key={link.title}
-                  href={link.href}
-                  className="hover:text-primary-600 dark:hover:text-primary-400 rounded-xl px-4 py-2 text-sm font-bold text-gray-600 transition-all hover:bg-gray-50 dark:text-gray-400 dark:hover:bg-gray-950/30"
-                >
-                  {link.title}
-                </Link>
-              ))}
-          </div>
-          <div className="ml-2 flex items-center gap-1 border-l border-gray-200 pl-2 dark:border-gray-800">
-            <SearchButton />
-            <ThemeSwitch />
-            <MobileNav />
-          </div>
-        </div>
-      </header>
-    </>
+        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" fill="none">
+          <rect width="30" height="30" rx="10" fill="#3182f6" />
+          <path d="M6 14h18a9 9 0 0 1-18 0" fill="white" />
+          <path
+            d="M12 11c2-2-2-3 0-5m6 5c2-2-2-3 0-5"
+            stroke="white"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+        </svg>
+        최즉흥
+      </Link>
+      <nav
+        aria-label="주요 메뉴"
+        className="order-last flex w-full sm:order-none sm:w-auto sm:gap-2"
+      >
+        {headerNavLinks.map(({ href, title }) => {
+          const active = path === href || (href !== '/' && path.startsWith(href + '/'))
+          return (
+            <Link
+              key={href}
+              href={href}
+              aria-current={active ? (path === href ? 'page' : 'location') : undefined}
+              className="hover:text-primary-600 aria-[current]:border-primary-500 aria-[current]:text-primary-700 dark:aria-[current]:text-primary-300 flex min-h-11 flex-1 items-center justify-center border-b-[3px] border-transparent text-[15px] font-semibold whitespace-nowrap text-gray-600 aria-[current]:font-bold sm:min-h-16 sm:px-3 dark:text-gray-400"
+            >
+              {title}
+            </Link>
+          )
+        })}
+      </nav>
+      <div className="flex items-center gap-1">
+        <SearchButton />
+        <ThemeSwitch />
+      </div>
+    </header>
   )
 }
-
-export default Header

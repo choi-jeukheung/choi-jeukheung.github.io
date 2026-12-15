@@ -27,7 +27,7 @@ export default function ProductCard({ image, title, description, link }) {
         target="_blank"
         rel="noopener noreferrer sponsored nofollow"
         aria-label={`${title} — 쿠팡에서 제품 보기 (새 창)`}
-        className="mt-4 flex min-h-11 items-center justify-center rounded-xl bg-gray-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200"
+        className="action-soft mt-4 w-full"
       >
         쿠팡에서 제품 보기{' '}
         <span aria-hidden="true" className="ml-2">

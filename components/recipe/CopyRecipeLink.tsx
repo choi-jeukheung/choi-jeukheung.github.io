@@ -24,11 +24,7 @@ export default function CopyRecipeLink() {
   }
   return (
     <div>
-      <button
-        type="button"
-        onClick={copy}
-        className="min-h-11 rounded-xl px-3 py-2.5 text-sm font-medium text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100"
-      >
+      <button type="button" onClick={copy} className="action-soft">
         링크 복사
       </button>
       <span role="status" className="ml-3 text-sm text-gray-500 dark:text-gray-400">

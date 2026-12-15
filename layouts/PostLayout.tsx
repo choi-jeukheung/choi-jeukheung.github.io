@@ -78,10 +78,7 @@ export default function PostLayout({
           </div>
           <div className="mt-4 flex flex-wrap items-start gap-2">
             {steps && (
-              <a
-                href={steps.url}
-                className="inline-flex min-h-11 items-center rounded-xl bg-gray-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-gray-700 dark:bg-gray-100 dark:text-gray-900 dark:hover:bg-white"
-              >
+              <a href={steps.url} className="action-main">
                 조리 순서로 바로가기 ↓
               </a>
             )}

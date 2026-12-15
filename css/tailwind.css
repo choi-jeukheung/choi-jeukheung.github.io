@@ -27,29 +27,29 @@
   --font-h1: 'Pretendard Variable', 'Pretendard', sans-serif;
 
   /* Neutral charcoal surfaces with restrained blue accents */
-  --color-primary-50: #eff6ff;
-  --color-primary-100: #dbeafe;
-  --color-primary-200: #bfdbfe;
-  --color-primary-300: #93c5fd;
-  --color-primary-400: #60a5fa;
-  --color-primary-500: #3b82f6;
-  --color-primary-600: #2563eb;
-  --color-primary-700: #1d4ed8;
-  --color-primary-800: #1e40af;
-  --color-primary-900: #1e3a8a;
-  --color-primary-950: #172554;
+  --color-primary-50: #e8f3ff;
+  --color-primary-100: #c9e2ff;
+  --color-primary-200: #90c2ff;
+  --color-primary-300: #64a8ff;
+  --color-primary-400: #4593fc;
+  --color-primary-500: #3182f6;
+  --color-primary-600: #2272eb;
+  --color-primary-700: #145ac5;
+  --color-primary-800: #104da5;
+  --color-primary-900: #123e82;
+  --color-primary-950: #102b50;
 
-  --color-gray-50: #fafafa;
-  --color-gray-100: #f3f3f3;
-  --color-gray-200: #e4e4e5;
-  --color-gray-300: #ceced0;
-  --color-gray-400: #a1a1a6;
-  --color-gray-500: #707076;
-  --color-gray-600: #56565d;
-  --color-gray-700: #414146;
-  --color-gray-800: #303034;
-  --color-gray-900: #242528;
-  --color-gray-950: #191a1c;
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f2f4f6;
+  --color-gray-200: #e5e8eb;
+  --color-gray-300: #d1d6db;
+  --color-gray-400: #b0b8c1;
+  --color-gray-500: #687481;
+  --color-gray-600: #4e5968;
+  --color-gray-700: #333d4b;
+  --color-gray-800: #191f28;
+  --color-gray-900: #101828;
+  --color-gray-950: #101318;
 
   --line-height-11: 2.75rem;
   --line-height-12: 3rem;
@@ -270,5 +270,46 @@ html {
     font-size: 1.25rem;
     line-height: 1.5;
     margin-top: 2rem;
+  }
+}
+
+@layer components {
+  .action-main,
+  .action-soft {
+    @apply inline-flex min-h-12 items-center justify-center gap-1 rounded-2xl px-4 text-[15px] font-semibold transition-colors;
+  }
+  .action-main {
+    @apply bg-primary-600 hover:bg-primary-700 active:bg-primary-800 text-white;
+  }
+  .action-soft {
+    @apply bg-primary-50 text-primary-700 hover:bg-primary-100 dark:bg-primary-950 dark:text-primary-200 dark:hover:bg-primary-900;
+  }
+  .badge-soft {
+    @apply bg-primary-50 text-primary-700 dark:bg-primary-950 dark:text-primary-200 inline-flex items-center rounded-lg px-2 py-1 text-xs font-semibold;
+  }
+  .switch-row {
+    @apply mb-5 flex flex-wrap gap-1 rounded-2xl bg-gray-100 p-1 dark:bg-gray-800;
+  }
+  .switch-row button {
+    @apply min-h-11 flex-1 rounded-xl px-3 text-[15px] font-semibold whitespace-nowrap text-gray-600 transition-colors aria-pressed:bg-white aria-pressed:text-gray-900 aria-pressed:shadow-sm dark:text-gray-300 dark:aria-pressed:bg-gray-700 dark:aria-pressed:text-white;
+  }
+}
+:where(a, button, input, select):focus-visible {
+  outline: 3px solid var(--color-primary-500);
+  outline-offset: 2px;
+}
+.recipe-content > ol > li::before {
+  border-radius: 50%;
+  content: counter(recipe-step);
+}
+@media (prefers-reduced-motion: reduce) {
+  html.scroll-smooth,
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
   }
 }

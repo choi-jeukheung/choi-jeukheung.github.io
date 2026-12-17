@@ -53,7 +53,7 @@ function RecipeCard({ recipe }: { recipe: Recipe }) {
         </h3>
         {recipe.time && <span className="badge-soft mt-1.5">{recipe.time}</span>}
         {recipe.summary && (
-          <p className="mt-1 hidden text-sm leading-relaxed text-gray-500 sm:line-clamp-2 dark:text-gray-400">
+          <p className="mt-1 line-clamp-2 text-[13px] leading-5 text-gray-600 sm:text-sm sm:leading-relaxed dark:text-gray-400">
             {recipe.summary}
           </p>
         )}
